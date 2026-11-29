@@ -24,91 +24,96 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="/brand.css?v=float1"/>
+<link rel="stylesheet" href="/brand.css?v=clean2"/>
 <style>
 .hero{
-  position:relative;z-index:1;min-height:calc(100vh - 120px);
-  display:grid;grid-template-columns:1.05fr 0.95fr;gap:64px;align-items:center;
-  padding:72px 5vw 36px;max-width:1180px;margin:0 auto;
+  position:relative;z-index:1;min-height:calc(100vh - 96px);
+  display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;
+  padding:56px 5vw 48px;max-width:1180px;margin:0 auto;
 }
-.hero-copy{max-width:540px;animation:rise-in 0.85s var(--ease) both;}
-@keyframes rise-in{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:none;}}
+.hero-copy{position:relative;z-index:2;max-width:520px;animation:rise-in 0.85s var(--ease) both;}
+@keyframes rise-in{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
 .hero-brand{
-  font-family:var(--font-display);font-weight:800;font-size:clamp(42px,7vw,72px);
-  letter-spacing:-0.04em;line-height:0.92;margin:0 0 18px;text-transform:uppercase;
+  font-family:var(--font-display);font-weight:800;
+  font-size:clamp(52px,8.5vw,92px);letter-spacing:-0.05em;line-height:0.9;
+  margin:0;color:#fff;
 }
-.hero-kicker{
-  font-size:12px;letter-spacing:0.04em;color:var(--ink-faint);margin:0 0 22px;font-weight:500;
+.hero-accent{
+  display:block;margin-top:4px;
+  color:var(--glow);text-shadow:0 0 40px rgba(200,77,255,0.45);
 }
+.hero-proof{
+  display:flex;align-items:center;gap:12px;margin:28px 0 22px;min-height:36px;
+}
+.hero-avatars{display:flex;align-items:center;}
+.hero-avatars img,.hero-avatars span{
+  width:34px;height:34px;border-radius:50%;border:2px solid #050505;
+  margin-left:-10px;background:#1a1a1e;object-fit:cover;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:#fff;
+}
+.hero-avatars > :first-child{margin-left:0;}
+.hero-proof-text{font-size:13.5px;color:var(--ink-soft);line-height:1.35;}
+.hero-proof-text b{color:#fff;font-weight:600;}
+.hero-kicker{font-size:12px;color:var(--ink-faint);margin:0 0 14px;}
 .hero-kicker:not([hidden]){display:block;}
-.hero-title{
-  font-family:var(--font-body);font-weight:500;
-  font-size:clamp(18px,2.2vw,22px);line-height:1.35;
-  letter-spacing:-0.01em;margin:0 0 14px;color:var(--ink);
-  max-width:22ch;
-}
-.hero-sub{
-  font-size:15px;line-height:1.7;color:var(--ink-soft);
-  max-width:36ch;margin:0 0 28px;font-weight:400;
-}
 .claim-bar{
-  display:flex;align-items:center;gap:6px;
-  background:rgba(255,255,255,0.035);border:1px solid var(--line);
-  border-radius:16px;padding:5px 5px 5px 16px;width:min(440px,100%);
-  backdrop-filter:blur(14px);
-  box-shadow:var(--float);
-  transition:border-color 0.2s var(--ease), transform 0.25s var(--ease);
+  display:flex;align-items:center;gap:8px;
+  background:rgba(10,10,12,0.85);border:1px solid rgba(255,255,255,0.1);
+  border-radius:999px;padding:6px 6px 6px 18px;width:min(460px,100%);
+  backdrop-filter:blur(16px);
+  box-shadow:0 16px 50px rgba(0,0,0,0.35);
 }
-.claim-bar:focus-within{
-  border-color:rgba(255,255,255,0.22);
-  transform:translateY(-1px);
-}
-.claim-prefix{font-size:13px;color:var(--ink-faint);flex-shrink:0;}
+.claim-bar:focus-within{border-color:rgba(200,77,255,0.4);}
+.claim-prefix{font-size:13.5px;color:var(--ink-faint);flex-shrink:0;}
 .claim-input{
   flex:1;min-width:0;background:transparent;border:none;outline:none;
-  color:var(--ink);font-size:14px;font-weight:600;padding:13px 4px;
+  color:var(--ink);font-size:14.5px;font-weight:600;padding:12px 4px;
   font-family:var(--font-body);
 }
 .claim-input::placeholder{color:var(--ink-faint);font-weight:400;}
 .claim-submit{
-  flex-shrink:0;padding:12px 16px;border:none;border-radius:12px;
-  background:var(--ink);color:#070708;font-weight:700;font-size:11.5px;
-  letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;
-  font-family:var(--font-body);transition:transform 0.2s var(--ease), opacity 0.2s;
+  flex-shrink:0;padding:12px 18px;border:none;border-radius:999px;
+  background:var(--glow);color:#0a0a0a;font-weight:700;font-size:13px;
+  cursor:pointer;font-family:var(--font-body);
+  box-shadow:0 0 22px rgba(200,77,255,0.35);
+  transition:transform 0.2s var(--ease), background 0.2s;
 }
-.claim-submit:hover{opacity:0.9;transform:translateY(-1px);}
-.hero-meta{margin-top:16px;font-size:12.5px;color:var(--ink-faint);}
-.hero-meta b{color:var(--ink);font-weight:600;}
-.hero-meta a{color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,255,255,0.18);}
+.claim-submit:hover{background:var(--glow-bright);transform:translateY(-1px);}
+.hero-meta{margin-top:14px;font-size:12.5px;color:var(--ink-faint);}
+.hero-meta a{color:inherit;font-weight:600;text-decoration:none;}
 
-.hero-visual{position:relative;min-height:460px;display:flex;align-items:center;justify-content:center;animation:rise-in 1s var(--ease) 0.1s both;}
+.hero-visual{
+  position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;
+  animation:rise-in 1s var(--ease) 0.08s both;
+}
+.hero-media{
+  position:relative;width:min(520px,100%);aspect-ratio:4/5;
+  border-radius:28px;overflow:hidden;
+  border:1px solid rgba(255,255,255,0.1);
+  background:#0c0c0e;
+  box-shadow:0 40px 100px rgba(0,0,0,0.55);
+}
 .hero-glow{display:none;}
-.mock-wrap{position:relative;z-index:2;width:min(320px,92%);animation:float-card 8s ease-in-out infinite;}
-@keyframes float-card{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.mock-wrap{position:absolute;inset:0;z-index:2;animation:float-card 9s ease-in-out infinite;}
+@keyframes float-card{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
 .mock-card{
-  position:relative;
-  background:rgba(14,14,16,0.72);
-  border:1px solid rgba(255,255,255,0.09);
-  border-radius:26px;
-  overflow:hidden;
-  box-shadow:0 30px 70px rgba(0,0,0,0.45);
-  backdrop-filter:blur(20px);
-  min-height:400px;
+  position:relative;width:100%;height:100%;
+  background:transparent;border:none;border-radius:0;overflow:hidden;
+  box-shadow:none;backdrop-filter:none;min-height:0;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:34px 26px 26px;
-  text-align:center;
+  padding:40px 28px 28px;text-align:center;
 }
 .mock-bg{
   position:absolute;inset:0;z-index:0;
-  background:linear-gradient(165deg,#101014 0%,#16161c 100%);
-  overflow:hidden;
+  background:#0a0a0c;overflow:hidden;
 }
 .mock-bg img,.mock-bg video{
-  width:100%;height:100%;object-fit:cover;opacity:0.4;filter:saturate(0.85) brightness(0.55);
+  width:100%;height:100%;object-fit:cover;opacity:0.55;filter:saturate(0.75) brightness(0.5) contrast(1.05);
 }
 .mock-bg::after{
   content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(0,0,0,0.12) 0%,rgba(0,0,0,0.72) 100%);
+  background:linear-gradient(180deg,rgba(0,0,0,0.05) 0%,rgba(0,0,0,0.78) 100%);
 }
 .mock-stack{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:11px;}
 .mock-avatar{
@@ -178,14 +183,21 @@
   background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.07);
 }
 
-.scroll-cue{position:relative;z-index:2;display:flex;justify-content:center;padding:8px 0 56px;}
-.scroll-cue a{
-  display:inline-flex;align-items:center;gap:8px;padding:9px 14px;
-  border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,0.03);
-  color:var(--ink-faint);text-decoration:none;font-size:11.5px;letter-spacing:0.04em;
-  transition:color 0.2s,border-color 0.2s,transform 0.2s;
+.scroll-cue{display:none;}
+.announce-toast{
+  position:fixed;z-index:90;left:50%;bottom:22px;transform:translateX(-50%);
+  display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;
+  border-radius:999px;background:rgba(12,12,14,0.88);border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter:blur(16px);box-shadow:0 12px 40px rgba(0,0,0,0.4);
+  font-size:12.5px;color:var(--ink-soft);max-width:calc(100vw - 32px);
 }
-.scroll-cue a:hover{color:var(--ink);border-color:var(--line-strong);transform:translateY(-1px);}
+.announce-toast b{color:#fff;font-weight:600;}
+.announce-toast .dot{width:8px;height:8px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px var(--glow);flex-shrink:0;}
+.announce-toast button{
+  border:none;background:transparent;color:var(--ink-faint);cursor:pointer;
+  font-size:16px;line-height:1;padding:4px 6px;border-radius:8px;
+}
+.announce-toast button:hover{color:#fff;background:rgba(255,255,255,0.06);}
 
 .section{position:relative;z-index:1;padding:96px 5vw;max-width:1180px;margin:0 auto;}
 .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:36px;flex-wrap:wrap;}
@@ -255,12 +267,18 @@
 .cta-title{font-family:var(--font-display);font-weight:700;font-size:clamp(22px,3vw,30px);letter-spacing:-0.03em;line-height:1.15;}
 .cta-sub{font-size:14px;color:var(--ink-soft);margin-top:12px;max-width:340px;line-height:1.6;}
 .cta-btn{
-  display:inline-flex;align-items:center;gap:8px;padding:15px 22px;
-  background:var(--ink);color:#070708;font-weight:700;font-size:11.5px;letter-spacing:0.08em;
-  text-transform:uppercase;border:none;border-radius:12px;cursor:pointer;text-decoration:none;
-  flex-shrink:0;transition:transform 0.2s var(--ease), opacity 0.2s;
+  display:inline-flex;align-items:center;gap:8px;padding:14px 22px;
+  background:var(--glow);color:#0a0a0a;font-weight:700;font-size:13px;
+  border:none;border-radius:999px;cursor:pointer;text-decoration:none;
+  flex-shrink:0;box-shadow:0 0 24px rgba(200,77,255,0.3);
+  transition:transform 0.2s var(--ease), background 0.2s;
 }
-.cta-btn:hover{opacity:0.9;transform:translateY(-1px);}
+.cta-btn:hover{background:var(--glow-bright);transform:translateY(-1px);}
+.discord-band a.brand-signin{
+  background:var(--glow);color:#0a0a0a;border-color:transparent;
+  box-shadow:0 0 22px rgba(200,77,255,0.3);
+}
+.discord-band a.brand-signin:hover{background:var(--glow-bright);}
 
 .site-footer{
   position:relative;z-index:1;padding:28px 5vw 44px;
@@ -321,7 +339,9 @@
 
 .nav-account{position:relative;flex-shrink:0;margin-left:auto;}
 .nav-account.is-on #navSignIn,
-#navSignIn[hidden]{display:none!important;}
+.nav-account.is-on #navSignUp,
+#navSignIn[hidden],
+#navSignUp[hidden]{display:none!important;}
 .nav-account:not(.is-on) #navUser,
 #navUser[hidden]{display:none!important;}
 .nav-user-btn{
@@ -353,56 +373,52 @@
 .nav-user-menu button.danger{color:#ff6b6b;}
 
 @media (max-width:900px){
-  .hero{grid-template-columns:1fr;padding-top:36px;min-height:auto;gap:32px;}
-  .hero-brand{font-size:clamp(40px,12vw,56px);}
-  .hero-title{max-width:none;}
-  .hero-visual{min-height:340px;order:-1;}
+  .hero{grid-template-columns:1fr;padding:36px 5vw 28px;min-height:auto;gap:28px;}
+  .hero-brand{font-size:clamp(48px,14vw,68px);}
+  .hero-visual{min-height:auto;order:-1;}
+  .hero-media{width:min(380px,100%);aspect-ratio:3/4;margin:0 auto;}
   .feat-list{grid-template-columns:1fr;}
   .steps-row{grid-template-columns:1fr 1fr;}
   .price-compare{grid-template-columns:1fr;}
+  .announce-toast{bottom:88px;}
 }
 @media (max-width:640px){
   .steps-row{grid-template-columns:1fr;}
   .cta-card{flex-direction:column;text-align:center;padding:36px 22px;}
   .chat-panel{right:12px;bottom:88px;width:92vw;}
   .chat-launcher{right:16px;bottom:16px;}
+  .brand-nav-actions .brand-signin:not(.primary){display:none;}
 }
 </style>
 </head>
 <body class="brand-body">
 
-<div class="brand-announce">
-  Live AI preview, remix, and verified roles — still free.
-  <a href="#features">See what’s included →</a>
-</div>
-
 <nav class="brand-nav">
   <a class="brand-logo" href="/">
-    <img class="brand-mark" src="/logo.svg" alt="" width="22" height="22"/>
-    Cordfol
+    <img class="brand-mark" src="/logo.svg" alt="" width="20" height="20"/>
+    cordfol.org
   </a>
   <div class="brand-links">
     <a href="#features">Features</a>
-    <a href="#how">How it works</a>
-    <a href="#pricing">Pricing</a>
     <a href="/discover">Discover</a>
-    <a href="/servers">Servers</a>
-    <a href="/compare">Compare</a>
-    <a href="/roles">Roles</a>
-    <a href="/chat">Chat</a>
+    <a href="#pricing">Pricing</a>
+    <a href="https://discord.gg/3PCM24s9WT" target="_blank" rel="noopener">Discord</a>
   </div>
-  <div class="nav-account" id="navAccount">
-    <a href="https://api.cordfol.org/api/auth/discord" class="brand-signin" data-oauth-link id="navSignIn" style="display:inline-flex">Sign in</a>
-    <div class="nav-user" id="navUser" hidden>
-      <button type="button" class="nav-user-btn" id="navUserBtn" aria-haspopup="true" aria-expanded="false" style="display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border:none;border-radius:999px;background:#fff;color:#050505;cursor:pointer;font:500 13px Outfit,sans-serif">
-        <span class="nav-user-ava" id="navUserAva" style="width:28px;height:28px;border-radius:50%;background:#111;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;line-height:1">?</span>
-        <span class="nav-user-name" id="navUserName">You</span>
-        <span class="nav-user-caret" aria-hidden="true">▾</span>
-      </button>
-      <div class="nav-user-menu" id="navUserMenu" style="display:none;flex-direction:column;position:absolute;top:calc(100% + 8px);right:0;width:220px;padding:6px;border-radius:14px;background:#0c0c0c;border:1px solid rgba(255,255,255,0.1);z-index:200">
-        <a href="/dashboard" style="display:block;padding:10px 12px;color:#f5f5f5;text-decoration:none;font:500 13px Outfit,sans-serif">Dashboard</a>
-        <a href="#" id="navUserProfile" style="display:block;padding:10px 12px;color:#f5f5f5;text-decoration:none;font:500 13px Outfit,sans-serif">My page</a>
-        <button type="button" class="danger" id="navUserOut" style="display:block;width:100%;text-align:left;padding:10px 12px;border:none;border-radius:10px;background:transparent;color:#ff6b6b;cursor:pointer;font:500 13px Outfit,sans-serif">Sign out</button>
+  <div class="brand-nav-actions">
+    <div class="nav-account" id="navAccount">
+      <a href="https://api.cordfol.org/api/auth/discord" class="brand-signin" data-oauth-link id="navSignIn">Log in</a>
+      <a href="https://api.cordfol.org/api/auth/discord" class="brand-signin primary" data-oauth-link id="navSignUp">Sign up</a>
+      <div class="nav-user" id="navUser" hidden>
+        <button type="button" class="nav-user-btn" id="navUserBtn" aria-haspopup="true" aria-expanded="false">
+          <span class="nav-user-ava" id="navUserAva">?</span>
+          <span class="nav-user-name" id="navUserName">You</span>
+          <span class="nav-user-caret" aria-hidden="true">▾</span>
+        </button>
+        <div class="nav-user-menu" id="navUserMenu">
+          <a href="/dashboard">Dashboard</a>
+          <a href="#" id="navUserProfile">My page</a>
+          <button type="button" class="danger" id="navUserOut">Sign out</button>
+        </div>
       </div>
     </div>
   </div>
@@ -410,53 +426,60 @@
 
 <section class="hero">
   <div class="hero-copy">
-    <h1 class="hero-brand">Cordfol</h1>
-    <p class="hero-title">Your Discord, on one page.</p>
-    <p class="hero-sub">Describe a look, drop photos, verified roles. One link.</p>
+    <h1 class="hero-brand">Cordfol.<span class="hero-accent">on one page.</span></h1>
+    <div class="hero-proof">
+      <div class="hero-avatars" id="heroAvatars" aria-hidden="true"></div>
+      <div class="hero-proof-text" id="heroProofText">Your Discord identity, verified.</div>
+    </div>
     <p class="hero-kicker" id="heroStat" hidden></p>
     <form class="claim-bar" id="claimForm">
       <span class="claim-prefix">cordfol.org/</span>
       <input class="claim-input" id="claimSlugInput" name="slug" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="32" placeholder="yourname" aria-label="Choose your Cordfol handle"/>
-      <button class="claim-submit" type="submit">Claim free</button>
+      <button class="claim-submit" type="submit">Claim →</button>
     </form>
-    <div class="hero-meta">Free to start · <b>no card</b> · <a href="/random">Surprise →</a></div>
+    <div class="hero-meta">Free · no card · <a href="/random">Surprise profile</a></div>
   </div>
 
   <div class="hero-visual">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="mock-wrap" id="heroPreview">
-      <div class="mock-card">
-        <div class="mock-bg" id="heroMockBg" aria-hidden="true"></div>
-        <div class="mock-url-tag" id="heroMockUrl">cordfol.org/…</div>
-        <div class="mock-stack">
-          <div class="mock-avatar" id="heroMockAvatar">?</div>
-          <div class="mock-name" id="heroMockName">Loading…</div>
-          <div class="mock-bio" id="heroMockBio">Verified Discord profile</div>
-          <div class="mock-pill" id="heroMockPill">
-            <span class="mock-pill-dot" aria-hidden="true"></span>
-            <span id="heroMockStatus">online</span>
-          </div>
-          <div class="mock-socials" id="heroMockSocials" aria-hidden="true"></div>
-          <div class="mock-spotify" id="heroMockSpotify" style="display:none">
-            <div class="mock-spotify-art" id="heroMockSpotifyArt"></div>
-            <div class="mock-spotify-meta">
-              <div class="mock-spotify-label">Listening on Spotify</div>
-              <div class="mock-spotify-track" id="heroMockSpotifyTrack">—</div>
-              <div class="mock-spotify-artist" id="heroMockSpotifyArtist">—</div>
+    <div class="hero-media">
+      <div class="mock-wrap" id="heroPreview">
+        <div class="mock-card">
+          <div class="mock-bg" id="heroMockBg" aria-hidden="true"></div>
+          <div class="mock-url-tag" id="heroMockUrl">cordfol.org/…</div>
+          <div class="mock-stack">
+            <div class="mock-avatar" id="heroMockAvatar">?</div>
+            <div class="mock-name" id="heroMockName">Loading…</div>
+            <div class="mock-bio" id="heroMockBio">Verified Discord profile</div>
+            <div class="mock-pill" id="heroMockPill">
+              <span class="mock-pill-dot" aria-hidden="true"></span>
+              <span id="heroMockStatus">online</span>
             </div>
+            <div class="mock-socials" id="heroMockSocials" aria-hidden="true"></div>
+            <div class="mock-spotify" id="heroMockSpotify" style="display:none">
+              <div class="mock-spotify-art" id="heroMockSpotifyArt"></div>
+              <div class="mock-spotify-meta">
+                <div class="mock-spotify-label">Listening on Spotify</div>
+                <div class="mock-spotify-track" id="heroMockSpotifyTrack">—</div>
+                <div class="mock-spotify-artist" id="heroMockSpotifyArtist">—</div>
+              </div>
+            </div>
+            <div class="mock-roles" id="heroMockRoles"></div>
           </div>
-          <div class="mock-roles" id="heroMockRoles"></div>
-        </div>
-        <div class="mock-views" id="heroMockViews">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          <span id="heroStatViews">—</span>
+          <div class="mock-views" id="heroMockViews">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span id="heroStatViews">—</span>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="scroll-cue"><a href="#features">Find out more ↓</a></div>
+<div class="announce-toast" id="announceToast">
+  <span class="dot" aria-hidden="true"></span>
+  <span><b>Live:</b> AI builder, remix, verified roles — free</span>
+  <button type="button" id="announceClose" aria-label="Dismiss">×</button>
+</div>
 
 <section class="section" id="features">
   <div class="section-head">
@@ -620,6 +643,7 @@ function escHome(s){
 }
 async function paintHomeAccount(){
   const signIn = document.getElementById('navSignIn');
+  const signUp = document.getElementById('navSignUp');
   const userWrap = document.getElementById('navUser');
   const account = document.getElementById('navAccount');
   if (!signIn || !userWrap) return;
@@ -634,18 +658,16 @@ async function paintHomeAccount(){
   if (!user) {
     account?.classList.remove('is-on','open');
     signIn.hidden = false;
-    signIn.style.display = 'inline-flex';
+    if (signUp) signUp.hidden = false;
     userWrap.hidden = true;
-    userWrap.style.display = 'none';
     const menu = document.getElementById('navUserMenu');
     if (menu) menu.style.display = 'none';
     return;
   }
   account?.classList.add('is-on');
   signIn.hidden = true;
-  signIn.style.display = 'none';
+  if (signUp) signUp.hidden = true;
   userWrap.hidden = false;
-  userWrap.style.display = '';
   const name = user.displayName || user.username || 'You';
   const short = String(name).split(/[\s.]+/)[0] || 'You';
   document.getElementById('navUserName').textContent = short;
@@ -805,19 +827,25 @@ function formatNum(n) {
 
 fetch(`${API_BASE}/stats/public`).then(r => r.ok ? r.json() : null).then(stats => {
   if (!stats || !stats.profiles) return;
-  const parts = [`<b>${formatNum(stats.profiles)}</b> profile${stats.profiles === 1 ? '' : 's'}`];
-  if (stats.rolesVerified) parts.push(`<b>${formatNum(stats.rolesVerified)}</b> roles verified`);
-  if (stats.profileViews) parts.push(`<b>${formatNum(stats.profileViews)}</b> views`);
-  const el = document.getElementById('heroStat');
-  if (el) {
-    el.hidden = false;
-    el.innerHTML = parts.join(' · ');
+  const proof = document.getElementById('heroProofText');
+  if (proof) {
+    proof.innerHTML = `Join <b>${formatNum(stats.profiles)}</b> already on Cordfol`;
   }
 }).catch(() => {});
 
 fetch(`${API_BASE}/showcase`).then(r => r.ok ? r.json() : null).then(data => {
   const wrap = document.getElementById('showcaseScroll');
   const profiles = data && Array.isArray(data.profiles) ? data.profiles : [];
+  const avatars = document.getElementById('heroAvatars');
+  if (avatars && profiles.length) {
+    avatars.innerHTML = profiles.slice(0, 5).map((p, i) => {
+      const letter = escapeHtml((p.name || '?')[0].toUpperCase());
+      if (p.avatarUrl) {
+        return `<img src="${escapeHtml(p.avatarUrl)}" alt="" loading="lazy" style="z-index:${5 - i}" onerror="this.outerHTML='<span style=\\'z-index:${5 - i}\\'>${letter}</span>'"/>`;
+      }
+      return `<span style="z-index:${5 - i}">${letter}</span>`;
+    }).join('');
+  }
   if (!profiles.length) {
     document.getElementById('showcaseEmpty').textContent = 'Be the first — claim your handle above.';
     return;
@@ -836,6 +864,10 @@ fetch(`${API_BASE}/showcase`).then(r => r.ok ? r.json() : null).then(data => {
   }).join('');
 }).catch(() => {
   document.getElementById('showcaseEmpty').textContent = 'Profiles are loading slowly — check back in a moment.';
+});
+
+document.getElementById('announceClose')?.addEventListener('click', () => {
+  document.getElementById('announceToast')?.remove();
 });
 
 function sanitizeSlug(value) {
