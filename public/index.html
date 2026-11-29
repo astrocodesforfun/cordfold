@@ -453,10 +453,10 @@
       <div class="mock-wrap" id="heroPreview">
         <div class="mock-card">
           <div class="mock-bg" id="heroMockBg" aria-hidden="true"></div>
-          <div class="mock-url-tag" id="heroMockUrl">cordfol.org/fkastro</div>
+          <div class="mock-url-tag" id="heroMockUrl">cordfol.org/…</div>
           <div class="mock-stack">
-            <div class="mock-avatar" id="heroMockAvatar">A</div>
-            <div class="mock-name" id="heroMockName">Astro</div>
+            <div class="mock-avatar" id="heroMockAvatar">?</div>
+            <div class="mock-name" id="heroMockName">Cordfol</div>
             <div class="mock-bio" id="heroMockBio">Verified Discord profile</div>
             <div class="mock-pill" id="heroMockPill">
               <span class="mock-pill-dot" aria-hidden="true"></span>
@@ -631,7 +631,6 @@
 <script>
 const OAUTH_LOGIN_URL = 'https://api.cordfol.org/api/auth/discord';
 const API_BASE = 'https://api.cordfol.org/api';
-const FEATURED_SLUG = 'fkastro';
 const CLAIM_COOKIE_NAME = 'cordfol_claim_slug';
 document.querySelectorAll('[data-oauth-link]').forEach(link => { link.href = OAUTH_LOGIN_URL; });
 document.getElementById('footerYear').textContent = new Date().getFullYear();
@@ -716,7 +715,7 @@ const SOCIAL_ICONS = {
 };
 
 let heroPreviewToken = 0;
-let heroCurrentSlug = FEATURED_SLUG;
+let heroCurrentSlug = '';
 
 function renderHeroPreview(data, token) {
   if (!data || !data.profile) return;
@@ -864,18 +863,21 @@ function shuffleSlugs(list) {
 }
 
 async function startHeroProfileCycle() {
-  const slugSet = new Set([FEATURED_SLUG]);
+  const slugSet = new Set();
   try {
     const show = await fetch(`${API_BASE}/showcase`).then((r) => r.ok ? r.json() : null);
     (show?.profiles || []).forEach((p) => { if (p?.slug) slugSet.add(p.slug); });
   } catch {}
   try {
-    const rand = await fetch(`${API_BASE}/random?n=4`).then((r) => r.ok ? r.json() : null);
+    const rand = await fetch(`${API_BASE}/random?n=6`).then((r) => r.ok ? r.json() : null);
     (rand?.slugs || []).forEach((s) => { if (s) slugSet.add(s); });
   } catch {}
 
-  let pool = Array.from(slugSet);
-  await showHeroProfile(FEATURED_SLUG, { fade: false });
+  let pool = shuffleSlugs(Array.from(slugSet));
+  if (!pool.length) return;
+
+  const first = pool[Math.floor(Math.random() * pool.length)];
+  await showHeroProfile(first, { fade: false });
   if (pool.length < 2) return;
 
   const tick = async () => {
@@ -888,10 +890,9 @@ async function startHeroProfileCycle() {
 
   setInterval(tick, 5600);
 
-  // Refresh the random pool occasionally so it keeps feeling live
   setInterval(async () => {
     try {
-      const rand = await fetch(`${API_BASE}/random?n=4`).then((r) => r.ok ? r.json() : null);
+      const rand = await fetch(`${API_BASE}/random?n=6`).then((r) => r.ok ? r.json() : null);
       (rand?.slugs || []).forEach((s) => { if (s) slugSet.add(s); });
       pool = shuffleSlugs(Array.from(slugSet));
     } catch {}
